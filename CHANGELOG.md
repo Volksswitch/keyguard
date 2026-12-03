@@ -2,6 +2,8 @@
 
 ## Unreleased (next release)
 
+- **Pixel measurements now work on the Samsung Galaxy Tab Active 2.** The designer had the wrong number of pixels for its screen, 1920 x 1200 instead of 1280 x 800, so openings and bars measured in pixels landed in the wrong place. Designs for this tablet measured in millimeters were right and haven't changed. If you measured one in pixels, open it again and check it against your screenshot, because its openings will move.
+
 ## Version 106
 
 - The designer now tells the Keyguard Designer web app where the edges of a keyguard frame's opening for the keyguard are, exactly as it cuts them. On a keyguard on posts, the frame's notches for the post make that opening taller than the keyguard, and **Snap** on the app's “by eye” tab now lines openings up with its real top and bottom. Nothing about the keyguard or the frame changes, and there is nothing different to see in OpenSCAD.
