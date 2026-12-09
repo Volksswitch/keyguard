@@ -2,6 +2,9 @@
 
 ## Unreleased (next release)
 
+- **New variable sat: the screen area thickness**, the thickness of the keyguard over the screen, which is never more than the keyguard thickness. You can use it in the "my … openings" settings and in `openings_and_additions.txt`. It takes the place of rh in the notes in `openings_and_additions.txt`: rh had stopped working everywhere and is gone from the notes.
+- The designer now tells the Keyguard Designer web app the value of every variable you can use in the "my … openings" settings, so its Custom Openings panel can show and draw an opening written with any of them, and check the names you type. Nothing about the keyguard changes, and there is nothing different to see in OpenSCAD.
+
 ## Version 107
 
 - **Pixel measurements now work on the Samsung Galaxy Tab Active 2.** The designer had the wrong number of pixels for its screen, 1920 x 1200 instead of 1280 x 800, so openings and bars measured in pixels landed in the wrong place. Designs for this tablet measured in millimeters were right and haven't changed. If you measured one in pixels, open it again and check it against your screenshot, because its openings will move.
