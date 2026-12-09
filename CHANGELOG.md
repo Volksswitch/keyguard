@@ -2,7 +2,7 @@
 
 ## Unreleased (next release)
 
-- **New variable sat: the screen area thickness**, the thickness of the keyguard over the screen, which is never more than the keyguard thickness. You can use it in the "my … openings" settings and in `openings_and_additions.txt`. It takes the place of rh in the notes in `openings_and_additions.txt`: rh had stopped working everywhere and is gone from the notes.
+- **New variable sat: the screen area thickness.** You can use it in the "my … openings" settings and in `openings_and_additions.txt`. The notes in `openings_and_additions.txt` no longer list rh, which had stopped working.
 - The designer now tells the Keyguard Designer web app the value of every variable you can use in the "my … openings" settings, so its Custom Openings panel can show and draw an opening written with any of them, and check the names you type. Nothing about the keyguard changes, and there is nothing different to see in OpenSCAD.
 
 ## Version 107
