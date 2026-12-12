@@ -1,9 +1,8 @@
 {
-  "version": 108,
-  "scad_filename": "keyguard_v108.scad",
+  "version": 109,
+  "scad_filename": "keyguard_v109.scad",
   "scad_url": "https://raw.githubusercontent.com/Volksswitch/keyguard/main/keyguard.scad",
   "notes": [
-    "**New variable sat: the screen area thickness.** You can use it in the \"my … openings\" settings and in `openings_and_additions.txt`. The notes in `openings_and_additions.txt` no longer list rh, which had stopped working.",
-    "The designer now tells the Keyguard Designer web app the value of every variable you can use in the \"my … openings\" settings, so its Custom Openings panel can show and draw an opening written with any of them, and check the names you type. Nothing about the keyguard changes, and there is nothing different to see in OpenSCAD."
+    "**A new design now covers the home button and the camera.** \"expose home button\" and \"expose camera\" now start at \"no\". A keyguard fits one layout in one app, so a swipe up from the home bar, or a press of the home button, only takes the user somewhere the keyguard doesn't fit; covering them prevents that. The ambient light sensors have their own setting and are still exposed. Designs you have already saved keep whatever they were saved with, so nothing you have made changes."
   ]
 }
