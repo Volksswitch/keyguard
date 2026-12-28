@@ -2,6 +2,9 @@
 
 ## Unreleased (next release)
 
+- **A keyguard with a sloped edge now comes with its own supports for 3D printing, called print fins.** The underside of a sloped edge hangs over the build plate, so it needs holding up while it prints. The designer now adds thin fins under the slope, joined together along the build plate, and a thin wall under the outer edge where the underside is flat or nearly flat. They stop just short of the keyguard, so they pull away afterward in one or a few pieces. Pliers help. You'll see them in the 3D view and they are in the file you print. Print the keyguard with its back on the build plate, and leave your slicer's own supports turned off.
+- **This includes designs you have already saved with a sloped edge**: they will have print fins the next time you export them. If you print your sloped-edge keyguards face down, set the new "add print fins" setting, in Sloped Keyguard Edge Info, to "no". Laser-cut keyguards and keyguards without a sloped edge don't change.
+
 ## Version 109
 
 - **A new design now covers the home button and the camera.** "expose home button" and "expose camera" now start at "no". A keyguard fits one layout in one app, so a swipe up from the home bar, or a press of the home button, only takes the user somewhere the keyguard doesn't fit; covering them prevents that. The ambient light sensors have their own setting and are still exposed. Designs you have already saved keep whatever they were saved with, so nothing you have made changes.

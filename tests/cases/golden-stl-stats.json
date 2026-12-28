@@ -2279,8 +2279,8 @@
       "oa_case": "Test Case 49"
     },
     "Test Case 50": {
-      "volume_mm3": 37575.2032,
-      "surface_area_mm2": 37753.0696,
+      "volume_mm3": 40443.2377,
+      "surface_area_mm2": 46743.8597,
       "bbox": [
         -99.0,
         -69.0,
@@ -2289,14 +2289,14 @@
         69.0,
         2.5
       ],
-      "parts": 1,
-      "facets": 18612,
+      "parts": 2,
+      "facets": 22244,
       "oa_source": "case",
       "oa_case": "Test Case 50"
     },
     "Test Case 50a": {
-      "volume_mm3": 42982.0192,
-      "surface_area_mm2": 43942.9001,
+      "volume_mm3": 46478.5841,
+      "surface_area_mm2": 55011.5959,
       "bbox": [
         -104.0,
         -74.0,
@@ -2305,8 +2305,8 @@
         74.0,
         2.5
       ],
-      "parts": 1,
-      "facets": 18774,
+      "parts": 2,
+      "facets": 22614,
       "oa_source": "case",
       "oa_case": "Test Case 50"
     },
@@ -2469,6 +2469,102 @@
       "facets": 16768,
       "oa_source": "case",
       "oa_case": "Test Case 57"
+    },
+    "Test Case 58a": {
+      "volume_mm3": 85190.8745,
+      "surface_area_mm2": 64815.1807,
+      "bbox": [
+        -104.0,
+        -74.0,
+        -5.0,
+        104.0,
+        74.0,
+        5.0
+      ],
+      "parts": 2,
+      "facets": 23312,
+      "oa_source": "case",
+      "oa_case": "Test Case 58"
+    },
+    "Test Case 58b": {
+      "volume_mm3": 79703.2652,
+      "surface_area_mm2": 66114.7508,
+      "bbox": [
+        -104.0,
+        -74.0,
+        -5.0,
+        104.0,
+        74.0,
+        5.0
+      ],
+      "parts": 2,
+      "facets": 23316,
+      "oa_source": "case",
+      "oa_case": "Test Case 58"
+    },
+    "Test Case 58c": {
+      "volume_mm3": 71888.6233,
+      "surface_area_mm2": 68907.4677,
+      "bbox": [
+        -104.0,
+        -74.0,
+        -5.0,
+        104.0,
+        74.0,
+        5.0
+      ],
+      "parts": 2,
+      "facets": 23684,
+      "oa_source": "case",
+      "oa_case": "Test Case 58"
+    },
+    "Test Case 58d": {
+      "volume_mm3": 78403.6279,
+      "surface_area_mm2": 66258.2262,
+      "bbox": [
+        -104.0,
+        -74.0,
+        -5.0,
+        104.0,
+        74.0,
+        5.0
+      ],
+      "parts": 2,
+      "facets": 23316,
+      "oa_source": "case",
+      "oa_case": "Test Case 58"
+    },
+    "Test Case 58e": {
+      "volume_mm3": 77376.1064,
+      "surface_area_mm2": 67609.1039,
+      "bbox": [
+        -104.0,
+        -74.0,
+        -5.0,
+        104.0,
+        74.0,
+        5.0
+      ],
+      "parts": 2,
+      "facets": 23680,
+      "oa_source": "case",
+      "oa_case": "Test Case 58"
+    },
+    "Test Case 58f": {
+      "volume_mm3": 83891.2378,
+      "surface_area_mm2": 64958.6561,
+      "bbox": [
+        -104.0,
+        -74.0,
+        -5.0,
+        104.0,
+        74.0,
+        5.0
+      ],
+      "parts": 2,
+      "facets": 23312,
+      "oa_source": "case",
+      "oa_case": "Test Case 58"
     },
     "Test Case 59": {
       "volume_mm3": 154683.8435,

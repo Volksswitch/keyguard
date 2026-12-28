@@ -128,6 +128,7 @@
 //
 // BASE GEOMETRY
 //   base_keyguard()                     6427  Outer keyguard body
+//   print_fins()                              Built-in supports for the sloped edge
 //   chamfer_slice()                     6503  Chamfer layer for keyguard edge
 //   case_opening_blank()                6525  Solid fill of case opening area
 //   case_opening_blank_2d()             6542  2D version of case opening fill
@@ -375,6 +376,7 @@ vertical_sloped_edge_width = 10.0; //.1
 case_to_slope_depth = 0.0; //.1
 slope_gap = 0.0; //.1
 extend_lip_to_edge_of_case = "no"; //[yes,no]
+add_print_fins = "yes"; //[yes,no]
 
 
 /*[Engraved/Embossed Text]*/
@@ -1914,6 +1916,9 @@ else if (is_3d_printed && (generate=="keyguard" || generate=="first half of keyg
 	if (only_oa_highlights != "yes") {
 		color("Turquoise")
 		keyguard("no");
+
+		color("Turquoise")
+		keyguard_print_fins();
 	}
 
 	// O&A highlight overlays — sibling to keyguard(), NOT unioned with it,
@@ -2132,6 +2137,9 @@ else if (generate=="keyguard frame" && has_frame && !is_laser_cut){
 	if (only_oa_highlights != "yes") {
 		color("Turquoise")
 		keyguard_frame("no");
+
+		color("Turquoise")
+		frame_print_fins();
 	}
 
 	// O&A highlight overlays for the frame's own openings. Same gate as the
@@ -2178,6 +2186,9 @@ else if (generate=="first half of keyguard frame" && !is_laser_cut){
 			keyguard_frame("no");
 			split_keyguard_frame("first");
 		}
+
+		color("Turquoise")
+		frame_print_fins();
 	}
 	if (($preview || show_oa_highlights == "yes" || only_oa_highlights == "yes") && show_split_line=="yes")
 		show_line_split_location();
@@ -2189,6 +2200,9 @@ else if (generate=="second half of keyguard frame" && !is_laser_cut){
 			keyguard_frame("no");
 			split_keyguard_frame("second");
 		}
+
+		color("Turquoise")
+		frame_print_fins();
 	}
 	if (($preview || show_oa_highlights == "yes" || only_oa_highlights == "yes") && show_split_line=="yes")
 		show_line_split_location();
@@ -8211,6 +8225,189 @@ module keyguard_underside_trim(cheat){
 	}
 }
 
+// Built-in supports for the sloped edge, "print fins" (Ken, 27 Dec 2026). The underside of
+// a sloped edge hangs over the build plate, most people don't know their slicer has to be
+// told to add supports, and slicer supports there take up to an hour to remove. The sizes
+// were settled by seven test prints; the reasons are in the "fin supports" folder of
+// Keyguard/Features. Not to be "simplified":
+// (1) nothing touches the keyguard: everything stops pf_gap (one layer) below it;
+// (2) nothing reaches past the keyguard's outer edge, which would cost build width;
+// (3) a slope of about 22 degrees or more (the default slope is 21.8) needs only fins joined
+//     by a strip on the plate. Anything flatter, and the flat lip out to the edge of the
+//     case, also needs a wall under its outer edge: a slicer lays all its lines one way,
+//     whatever the fins, so on two sides they run out to the edge and must land on something;
+// (4) the wall's top is 1.4 mm: at 0.8 the lines let go of it, at 2 it is hard to remove.
+pf_gap = 0.2;          // space between the supports and the keyguard
+pf_fin = 0.8;          // thickness of a fin, and of the wall below its top
+pf_stand = 0.6;        // space between the supports and plastic that reaches the plate
+pf_wall_top = 1.4;     // thickness of the wall for its last pf_wall_top_h
+pf_wall_top_h = 0.4;
+pf_strip = [2,0.6];    // width and height of the strip on the plate
+pf_steep = 0.39;       // rise over run from which the wall isn't needed
+
+has_print_fins = add_print_fins=="yes" && add_sloped_keyguard_edge=="yes" && is_3d_printed && has_case && hsew>0 && vsew>0;
+
+// The keyguard's print fins, moved and trimmed as the keyguard is.
+module keyguard_print_fins(){
+	split = (generate=="keyguard") ? undef :
+			(split_line_location==0 && row_count>0 && column_count>0) ?
+				((is_landscape) ? grid_x0+ceil(column_count/2)*grid_width/column_count :
+								  grid_y0+ceil(row_count/2)*grid_height/row_count) :
+			split_line_location;
+	slide = (!has_frame) ? [-unequal_left_side_offset,-unequal_bottom_side_offset,0] : [0,0,0];
+	
+	if (has_print_fins){
+		difference(){
+			translate(slide)
+			translate(kg_slide)
+			translate([0,-post_overhang/2,0])
+			print_fins(kw,kh+post_overhang,kcr,kt,"no",
+			           (is_undef(split)) ? undef : split - ((is_landscape) ? slide[0]+kg_slide[0] : slide[1]+kg_slide[1]-post_overhang/2));
+
+			if (len(t_t_r_ll)==2 && len(t_t_r_ur)==2 && hide_screen_region=="no") trim_to_rectangle();
+			if (first_two_layers_only=="yes"){
+				translate([0,0,50-kt/2+0.4])
+				cube([1000,1000,100],center=true);
+			}
+		}
+	}
+}
+
+// The keyguard frame's print fins, moved as the frame is.
+module frame_print_fins(){
+	if (has_print_fins){
+		translate([-unequal_left_side_offset,-unequal_bottom_side_offset,0])
+		print_fins(fw,fh,fcr,keyguard_frame_thickness,"no",
+		           (generate=="keyguard frame") ? undef :
+		           (is_landscape) ? split_line_location+unequal_left_side_offset :
+		                            -split_line_location+unequal_bottom_side_offset);    // as split_keyguard_frame() cuts it
+	}
+}
+
+// The supports under the space keyguard_underside_carve() cuts from the blank.
+// @param wid,hei,crad,thickness,cheat  as base_keyguard()
+// @param split  where the keyguard is split (x in landscape, y in portrait), or undef.
+//               Each half's supports stop beside the split, clear of any dovetails, with a
+//               fin there, where the shelf's lines would otherwise end in the air.
+module print_fins(wid,hei,crad,thickness,cheat,split){
+	// the slope's underside runs from u0 at the case opening to u1 at its outer edge
+	u0 = min(sloped_edge_starting_height,case_to_screen_depth)+sg;
+	// (fudge as the carve leaves it, so the gap is exactly pf_gap)
+	u1 = case_to_screen_depth+sg+fudge;
+	ul = case_to_screen_depth+((case_to_slope_depth>0) ? case_to_slope_depth-fudge : fudge);    // the lip's underside
+	mx = (u1-u0)/hsew;
+	my = (u1-u0)/vsew;
+	
+	lip = extend_lip_to_edge_of_case=="yes" && ul<thickness-0.1 && (case_width-cow-2*hsew>2 || case_height-coh-2*vsew>2);
+	wall = lip || min(mx,my)<pf_steep;
+	
+	// how far out there is plastic: a slope as deep as the keyguard is thick meets the top,
+	// or the chamfer along it, before its own outer edge
+	c = (lip || extend_lip_to_edge_of_case=="yes") ? 0 : max(chamfer_slices*chamfer_slice_size,0);
+	dx = min(hsew,(mx>0) ? (thickness-u0)/mx : hsew,(thickness+hsew-c-u0)/(mx+1));
+	dy = min(vsew,(my>0) ? (thickness-u0)/my : vsew,(thickness+vsew-c-u0)/(my+1));
+	lip_in = (lip) ? max(chamfer_slices*chamfer_slice_size-(thickness-ul),0) : 0;
+	ue = (lip) ? ul : u0+mx*dx;                              // the underside at the outer edge
+	top = ue-pf_gap;
+	
+	lx = cow-2*cocr;                                         // the straight part of each side
+	ly = coh-2*cocr;
+	ox = (lip) ? case_width/2-cow/2 : dx;                    // the width of the supported border
+	oy = (lip) ? case_height/2-coh/2 : dy;
+	space = (wall) ? 20 : 30;
+	nx = max(1,ceil(lx/space-0.001));
+	ny = max(1,ceil(ly/space-0.001));
+	nc = max((wall) ? 2 : 1,ceil((cocr+max(ox,oy))*PI/2/space));
+	far = 2*(cow+coh+case_width+case_height);
+
+	// which way along the split axis this half lies, and how far from the split it is supported
+	side = ((generate=="first half of keyguard" || generate=="first half of keyguard frame")==is_landscape) ? -1 : 1;
+	split_in = (split_line_type=="flat") ? pf_gap : 1.5;
+
+	// the plastic reaching the plate, which the supports stand clear of, and the other half
+	module grounded(){
+		if (!is_undef(split))
+			rotate((is_landscape) ? 0 : 90)
+			translate([split+side*(split_in-far/2),0]) square([far,far],true);
+		offset(r=pf_stand) case_opening_blank_2d(wid,hei,crad,cheat);
+		offset(r=cocr+pf_stand) square([lx,ly],true);
+		if (m_m=="Shelf") offset(r=pf_stand) build_addition(cow+2*shelf_depth,coh+2*shelf_depth,"r",scr);
+		if (m_m=="Slide-in Tabs" || m_m=="Raised Tabs") offset(r=pf_stand) projection() case_mounts(thickness);
+		if (m_m=="Posts") offset(r=pf_stand) projection() add_mounting_posts();
+		if (!is_undef(case_additions) && len(case_additions)>0){
+			offset(r=pf_stand) projection()
+			if (is_v2(case_additions)) apply_flex_height_shapes_v2(case_additions,false); else apply_flex_height_shapes(case_additions,false);
+		}
+		if (len(m_c_a)>0){
+			offset(r=pf_stand) projection()
+			if (is_v2(m_c_a)) apply_flex_height_shapes_v2(m_c_a,false); else apply_flex_height_shapes(m_c_a,false);
+		}
+	}
+	module slope_outline(x,y) offset(r=cocr+min(x,y)) square([lx+2*(x-min(x,y)),ly+2*(y-min(x,y))],true);
+	// the outline of the plastic that hangs over the plate
+	module outline(){
+		if (lip) offset(delta=-lip_in) case_opening_blank_2d(case_width,case_height,[c_cr,c_cr,c_cr,c_cr],cheat);
+		else intersection(){
+			if (extend_lip_to_edge_of_case=="yes") case_opening_blank_2d(case_width,case_height,[c_cr,c_cr,c_cr,c_cr],cheat);
+			else case_opening_blank_2d(cow+hsew*2,coh+vsew*2,[cocr+sew,cocr+sew,cocr+sew,cocr+sew],cheat);
+			slope_outline(dx,dy);
+		}
+	}
+	// a band w wide along the inside of the outer edge
+	module band(w) difference(){
+		outline();
+		offset(delta=-w) outline();
+		grounded();
+	}
+	module fins_2d() difference(){
+		intersection(){
+			outline();
+			union(){
+				for (i=[0:nx]) translate([-lx/2+i*lx/nx,0]) square([pf_fin,far],true);
+				for (i=[0:ny]) translate([0,-ly/2+i*ly/ny]) square([far,pf_fin],true);
+				for (sx=[-1,1], sy=[-1,1], i=[1:1:nc-1])
+					translate([sx*lx/2,sy*ly/2]) rotate(atan2(sy*sin(90*i/nc),sx*cos(90*i/nc)))
+					translate([0,-pf_fin/2]) square([far,pf_fin]);
+				if (!is_undef(split))
+					rotate((is_landscape) ? 0 : 90)
+					translate([split+side*(split_in+pf_fin/2),0]) square([pf_fin,far],true);
+			}
+		}
+		grounded();
+	}
+	// the space under the overhang, less the gap
+	module space_below() difference(){
+		union(){
+			translate([0,0,-1]) linear_extrude((lip ? min(ul,u1) : ue)-pf_gap+1) square(far,true);
+			if (lip && ul>u1) translate([0,0,-1]) linear_extrude(ul-pf_gap+1) difference(){ square(far,true); offset(r=pf_gap) slope_outline(hsew,vsew); }
+			if (lip && ul<u1) translate([0,0,-1]) linear_extrude(u1-pf_gap+1) offset(delta=-pf_gap) slope_outline(hsew,vsew);
+		}
+		if (u1-u0>0.01) hull(){
+			translate([0,0,u0-pf_gap]) linear_extrude(ff) offset(r=cocr) square([lx,ly],true);
+			translate([0,0,u1-pf_gap]) linear_extrude(5) slope_outline(hsew,vsew);
+		}
+	}
+
+	if (top>=pf_strip[1] && dx>1 && dy>1){
+		translate([0,0,-thickness/2])
+		intersection(){
+			union(){
+				linear_extrude(thickness) fins_2d();
+				linear_extrude(pf_strip[1]) band(pf_strip[0]);
+				if (wall){
+					linear_extrude(thickness) band(pf_fin);
+					// widens inward a layer at a time, so it needs no support itself
+					for (w=[pf_wall_top:-0.2:pf_fin+0.1]){
+						z = max(0,top-pf_wall_top_h-((lip) ? 0 : pf_wall_top*max(mx,my))-(pf_wall_top-w));
+						translate([0,0,z]) linear_extrude(thickness-z) band(w);
+					}
+				}
+			}
+			space_below();
+		}
+	}
+}
+
 // Generates a single chamfer step (a thin ring that is slightly wider at its layer
 // position) used to approximate a chamfered edge around the keyguard perimeter.
 // @param layer          Step index (1 = outermost, chamfer_slices = innermost)
@@ -9763,6 +9960,7 @@ module echo_settings(){
 		if (case_to_slope_depth != 0) echo(case_to_slope_depth = case_to_slope_depth);
 		if (slope_gap != 0) echo(slope_gap = slope_gap);
 		if (extend_lip_to_edge_of_case != "no") echo(extend_lip_to_edge_of_case = extend_lip_to_edge_of_case);
+		if (add_print_fins != "yes") echo(add_print_fins = add_print_fins);
 		echo();
 		echo();
 
