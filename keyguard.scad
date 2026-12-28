@@ -3718,7 +3718,7 @@ module raised_tab(depth, tab_width, tab_length){
 
 		tangle = 90-(180-angle)/2;
 		x = sin(tangle)*e;
-		g = a - h1 + x;
+		g = a - h1 + x + 50*ff;    // (starts 50*ff early, to overlap the ramp, and ends at a)
 		r = f + x;
 		
 		difference(){
@@ -8446,8 +8446,7 @@ module edge_fins(wid,hei,crad,thickness,base_slide,split){
 				square((axis=="x") ? [2*(e+from),far] : [far,2*(e+from)],true);
 				off_limits();
 			}
-			// (raised_tab() ends its tread 50*ff short of the length)
-			if (slope>=0 && top>=pf_strip[1] && length-((tread) ? 50*ff : 0)-from>1.5)
+			if (slope>=0 && top>=pf_strip[1] && length-from>1.5)
 			translate([0,0,-thickness/2])
 			intersection(){
 				union(){
