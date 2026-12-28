@@ -2,6 +2,8 @@
 
 ## Unreleased (next release)
 
+- **A keyguard frame in portrait is now split where the split line is shown.** It used to be cut on the other side of the middle: a split line location of 30 cut the frame 30 mm below the middle instead of 30 mm above it. Frames in landscape, frames split at 0, and keyguards were always cut in the right place. If you have a saved design for half of a frame in portrait, check where it is split before you export it again, and print both halves from the same version, because the cut has moved.
+
 ## Version 110
 
 - **The designer now adds its own supports for 3D printing, called print fins, wherever the outer edge of the keyguard hangs over the build plate.** That means the underside of a sloped edge, raised tabs, mini tabs, and small shelves that stick out from the edge above the build plate. Without something to hold them up, they print badly. The designer adds thin fins under them, joined together along the build plate, and a thin wall under the outer edge where the underside is flat or nearly flat. They stop just short of the keyguard, so they pull away afterward. Pliers help. You'll see them in the 3D view and they are in the file you print. Print the keyguard with its back on the build plate, and leave your slicer's own supports turned off. An underside that rises at 40 degrees or more, such as a chamfer, prints well without help and gets no fins.
