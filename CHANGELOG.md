@@ -2,6 +2,8 @@
 
 ## Unreleased (next release)
 
+## Version 111
+
 - **A keyguard frame in portrait is now split where the split line is shown.** It used to be cut on the other side of the middle: a split line location of 30 cut the frame 30 mm below the middle instead of 30 mm above it. Frames in landscape, frames split at 0, and keyguards were always cut in the right place. If you have a saved design for half of a frame in portrait, check where it is split before you export it again, and print both halves from the same version, because the cut has moved.
 
 ## Version 110
