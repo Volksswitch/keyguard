@@ -375,104 +375,104 @@
       "oa_case": "Test Case 8"
     },
     "Test Case 9": {
-      "volume_mm3": 43523.7285,
-      "surface_area_mm2": 27627.4469,
+      "volume_mm3": 44155.0243,
+      "surface_area_mm2": 28873.8061,
       "bbox": [
-        -95.0,
+        -97.5,
         -107.5,
         -4.0,
-        95.0,
+        97.5,
         33.3363,
         4.0
       ],
-      "parts": 1,
-      "facets": 5962,
+      "parts": 6,
+      "facets": 7938,
       "oa_source": "case",
       "oa_case": "Test Case 9"
     },
     "Test Case 9a": {
-      "volume_mm3": 43523.7285,
-      "surface_area_mm2": 27627.4469,
+      "volume_mm3": 44155.0243,
+      "surface_area_mm2": 28873.8061,
       "bbox": [
-        -95.0,
+        -97.5,
         -107.5,
         -4.0,
-        95.0,
+        97.5,
         33.3363,
         4.0
       ],
-      "parts": 1,
-      "facets": 5962,
+      "parts": 6,
+      "facets": 7938,
       "oa_source": "case",
       "oa_case": "Test Case 9"
     },
     "Test Case 9b": {
-      "volume_mm3": 43531.856,
-      "surface_area_mm2": 27558.0624,
+      "volume_mm3": 44170.0091,
+      "surface_area_mm2": 28817.6008,
       "bbox": [
-        -95.0,
+        -97.5,
         -107.5,
         -4.0,
-        95.0,
+        97.5,
         33.3363,
         4.0
       ],
-      "parts": 1,
-      "facets": 5866,
+      "parts": 5,
+      "facets": 7854,
       "oa_source": "case",
       "oa_case": "Test Case 9"
     },
     "Test Case 9c": {
-      "volume_mm3": 43503.0288,
-      "surface_area_mm2": 27538.6517,
+      "volume_mm3": 44140.3729,
+      "surface_area_mm2": 28797.4886,
       "bbox": [
-        -95.0,
+        -97.5,
         -107.5,
         -4.0,
-        95.0,
+        97.5,
         33.3363,
         4.0
       ],
-      "parts": 1,
-      "facets": 5854,
+      "parts": 5,
+      "facets": 7838,
       "oa_source": "case",
       "oa_case": "Test Case 9"
     },
     "Test Case 9d": {
-      "volume_mm3": 43502.3656,
-      "surface_area_mm2": 27538.429,
+      "volume_mm3": 44140.7879,
+      "surface_area_mm2": 28798.1895,
       "bbox": [
-        -95.0,
+        -97.5,
         -107.5,
         -4.0,
-        95.0,
+        97.5,
         33.3363,
         4.0
       ],
-      "parts": 1,
-      "facets": 5864,
+      "parts": 5,
+      "facets": 7844,
       "oa_source": "case",
       "oa_case": "Test Case 9"
     },
     "Test Case 9e": {
-      "volume_mm3": 33560.9305,
-      "surface_area_mm2": 20288.2536,
+      "volume_mm3": 34116.5324,
+      "surface_area_mm2": 21329.9959,
       "bbox": [
-        -95.0,
+        -97.5,
         -107.5,
         -4.0,
-        95.0,
+        97.5,
         0.5,
         4.0
       ],
-      "parts": 1,
-      "facets": 5038,
+      "parts": 3,
+      "facets": 6694,
       "oa_source": "case",
       "oa_case": "Test Case 9"
     },
     "Test Case 10": {
-      "volume_mm3": 172359.7996,
-      "surface_area_mm2": 88470.9684,
+      "volume_mm3": 172851.2488,
+      "surface_area_mm2": 89723.0991,
       "bbox": [
         -225.45,
         -138.95,
@@ -481,8 +481,8 @@
         138.95,
         4.0
       ],
-      "parts": 1,
-      "facets": 17570,
+      "parts": 3,
+      "facets": 18088,
       "oa_source": "case",
       "oa_case": "Test Case 10"
     },
@@ -503,8 +503,8 @@
       "oa_case": "Test Case 10"
     },
     "Test Case 11": {
-      "volume_mm3": 113068.7729,
-      "surface_area_mm2": 83774.7095,
+      "volume_mm3": 113880.7157,
+      "surface_area_mm2": 86652.1568,
       "bbox": [
         -158.95,
         -202.95,
@@ -513,8 +513,8 @@
         207.95,
         2.0
       ],
-      "parts": 1,
-      "facets": 15948,
+      "parts": 3,
+      "facets": 18712,
       "oa_source": "case",
       "oa_case": "Test Case 11"
     },
@@ -647,34 +647,34 @@
       "oa_case": "Test Case 14"
     },
     "Test Case 15": {
-      "volume_mm3": 39050.7332,
-      "surface_area_mm2": 30158.0415,
+      "volume_mm3": 39818.5321,
+      "surface_area_mm2": 32049.8228,
       "bbox": [
-        -109.333,
+        -110.0,
         -75.0,
         -2.5,
-        109.333,
+        110.0,
         75.0,
-        5.1382
+        5.4596
       ],
-      "parts": 1,
-      "facets": 4420,
+      "parts": 5,
+      "facets": 7108,
       "oa_source": "case",
       "oa_case": "Test Case 15"
     },
     "Test Case 15a": {
-      "volume_mm3": 20311.3654,
-      "surface_area_mm2": 15852.5007,
+      "volume_mm3": 20695.2651,
+      "surface_area_mm2": 16798.3913,
       "bbox": [
-        -109.333,
+        -110.0,
         -75.0,
         -2.5,
         2.0,
         75.0,
-        5.1382
+        5.4596
       ],
-      "parts": 1,
-      "facets": 2256,
+      "parts": 3,
+      "facets": 3600,
       "oa_source": "case",
       "oa_case": "Test Case 15"
     },
@@ -695,24 +695,24 @@
       "oa_case": "Test Case 15"
     },
     "Test Case 16": {
-      "volume_mm3": 30238.3935,
-      "surface_area_mm2": 34357.2287,
+      "volume_mm3": 31801.9517,
+      "surface_area_mm2": 37203.9021,
       "bbox": [
-        -143.0,
+        -145.5,
         -99.5,
         -2.0,
-        143.0,
+        145.5,
         99.5,
         4.0
       ],
-      "parts": 1,
-      "facets": 10202,
+      "parts": 5,
+      "facets": 13882,
       "oa_source": "case",
       "oa_case": "Test Case 16"
     },
     "Test Case 17": {
       "volume_mm3": 47688.2189,
-      "surface_area_mm2": 34791.2214,
+      "surface_area_mm2": 34791.2273,
       "bbox": [
         -138.352,
         -94.2308,
@@ -722,7 +722,7 @@
         4.4423
       ],
       "parts": 1,
-      "facets": 6208,
+      "facets": 6210,
       "oa_source": "case",
       "oa_case": "Test Case 17"
     },
@@ -759,8 +759,8 @@
       "oa_case": "Test Case 17"
     },
     "Test Case 17c": {
-      "volume_mm3": 62025.6877,
-      "surface_area_mm2": 31938.4839,
+      "volume_mm3": 61930.9274,
+      "surface_area_mm2": 33003.8017,
       "bbox": [
         -138.402,
         -90.2308,
@@ -769,8 +769,8 @@
         99.7692,
         5.4423
       ],
-      "parts": 1,
-      "facets": 6710,
+      "parts": 5,
+      "facets": 8396,
       "oa_source": "case",
       "oa_case": "Test Case 17"
     },
@@ -839,8 +839,8 @@
       "oa_case": "Test Case 17"
     },
     "Test Case 17h": {
-      "volume_mm3": 62040.3065,
-      "surface_area_mm2": 31966.355,
+      "volume_mm3": 61944.7225,
+      "surface_area_mm2": 33038.8958,
       "bbox": [
         -138.352,
         -98.2308,
@@ -849,14 +849,14 @@
         107.769,
         5.4423
       ],
-      "parts": 1,
-      "facets": 6638,
+      "parts": 5,
+      "facets": 8220,
       "oa_source": "case",
       "oa_case": "Test Case 17"
     },
     "Test Case 17i": {
-      "volume_mm3": 63446.8842,
-      "surface_area_mm2": 33021.1554,
+      "volume_mm3": 63256.54,
+      "surface_area_mm2": 35159.0231,
       "bbox": [
         -138.402,
         -98.2308,
@@ -865,14 +865,14 @@
         107.769,
         5.4423
       ],
-      "parts": 1,
-      "facets": 7302,
+      "parts": 9,
+      "facets": 10574,
       "oa_source": "case",
       "oa_case": "Test Case 17"
     },
     "Test Case 17j": {
-      "volume_mm3": 105733.1352,
-      "surface_area_mm2": 52593.5206,
+      "volume_mm3": 105637.5511,
+      "surface_area_mm2": 53666.0617,
       "bbox": [
         -138.352,
         -98.2308,
@@ -881,14 +881,14 @@
         107.769,
         5.9423
       ],
-      "parts": 1,
-      "facets": 12120,
+      "parts": 5,
+      "facets": 13704,
       "oa_source": "case",
       "oa_case": "Test Case 17"
     },
     "Test Case 17k": {
-      "volume_mm3": 107139.7128,
-      "surface_area_mm2": 53648.32,
+      "volume_mm3": 106949.3685,
+      "surface_area_mm2": 55786.18,
       "bbox": [
         -138.402,
         -98.2308,
@@ -897,8 +897,8 @@
         107.769,
         5.9423
       ],
-      "parts": 1,
-      "facets": 12782,
+      "parts": 9,
+      "facets": 16056,
       "oa_source": "case",
       "oa_case": "Test Case 17"
     },
@@ -919,8 +919,8 @@
       "oa_case": "Test Case 17 portrait"
     },
     "Test Case 17a portrait": {
-      "volume_mm3": 54011.3399,
-      "surface_area_mm2": 29370.031,
+      "volume_mm3": 53853.2586,
+      "surface_area_mm2": 30713.051,
       "bbox": [
         -83.0,
         -105.0,
@@ -929,8 +929,8 @@
         107.95,
         4.9423
       ],
-      "parts": 1,
-      "facets": 5748,
+      "parts": 5,
+      "facets": 7332,
       "oa_source": "case",
       "oa_case": "Test Case 17 portrait"
     },
@@ -1847,8 +1847,8 @@
       "oa_case": "Test Case 36"
     },
     "Test Case 37": {
-      "volume_mm3": 28961.6073,
-      "surface_area_mm2": 34469.4636,
+      "volume_mm3": 28993.5631,
+      "surface_area_mm2": 34600.5837,
       "bbox": [
         -114.0,
         -80.95,
@@ -1857,14 +1857,14 @@
         76.0471,
         2.5
       ],
-      "parts": 1,
-      "facets": 28964,
+      "parts": 3,
+      "facets": 29148,
       "oa_source": "case",
       "oa_case": "Test Case 37"
     },
     "Test Case 37a": {
-      "volume_mm3": 28772.9586,
-      "surface_area_mm2": 34283.3609,
+      "volume_mm3": 28804.9144,
+      "surface_area_mm2": 34414.4809,
       "bbox": [
         -114.0,
         -80.95,
@@ -1873,14 +1873,14 @@
         71.0471,
         2.5
       ],
-      "parts": 1,
-      "facets": 29016,
+      "parts": 3,
+      "facets": 29200,
       "oa_source": "case",
       "oa_case": "Test Case 37"
     },
     "Test Case 37b": {
-      "volume_mm3": 28772.9586,
-      "surface_area_mm2": 34283.3609,
+      "volume_mm3": 28804.9144,
+      "surface_area_mm2": 34414.4809,
       "bbox": [
         -114.0,
         -80.95,
@@ -1889,14 +1889,14 @@
         71.0471,
         2.5
       ],
-      "parts": 1,
-      "facets": 29016,
+      "parts": 3,
+      "facets": 29200,
       "oa_source": "case",
       "oa_case": "Test Case 37"
     },
     "Test Case 37c": {
-      "volume_mm3": 29480.6636,
-      "surface_area_mm2": 34796.7424,
+      "volume_mm3": 29512.6195,
+      "surface_area_mm2": 34927.8625,
       "bbox": [
         -118.0,
         -80.95,
@@ -1905,14 +1905,14 @@
         72.2753,
         5.5
       ],
-      "parts": 1,
-      "facets": 29574,
+      "parts": 3,
+      "facets": 29758,
       "oa_source": "case",
       "oa_case": "Test Case 37"
     },
     "Test Case 37d": {
-      "volume_mm3": 29700.9495,
-      "surface_area_mm2": 35304.3845,
+      "volume_mm3": 29852.1936,
+      "surface_area_mm2": 35907.8576,
       "bbox": [
         -118.0,
         -85.1827,
@@ -1921,14 +1921,14 @@
         72.2753,
         5.5
       ],
-      "parts": 1,
-      "facets": 29582,
+      "parts": 3,
+      "facets": 29926,
       "oa_source": "case",
       "oa_case": "Test Case 37"
     },
     "Test Case 38": {
-      "volume_mm3": 352320.3468,
-      "surface_area_mm2": 153511.0821,
+      "volume_mm3": 353355.4959,
+      "surface_area_mm2": 156613.2789,
       "bbox": [
         -222.95,
         -138.95,
@@ -1937,8 +1937,8 @@
         108.95,
         4.0
       ],
-      "parts": 1,
-      "facets": 7538,
+      "parts": 2,
+      "facets": 9462,
       "oa_source": "case",
       "oa_case": "Test Case 38"
     },
@@ -2007,8 +2007,8 @@
       "oa_case": "Test Case 41"
     },
     "Test Case 42": {
-      "volume_mm3": 39267.4792,
-      "surface_area_mm2": 40481.4329,
+      "volume_mm3": 39299.4351,
+      "surface_area_mm2": 40612.5529,
       "bbox": [
         -114.0,
         -80.95,
@@ -2017,8 +2017,8 @@
         76.0471,
         3.0
       ],
-      "parts": 1,
-      "facets": 28396,
+      "parts": 3,
+      "facets": 28580,
       "oa_source": "case",
       "oa_case": "Test Case 42"
     },
@@ -2311,18 +2311,18 @@
       "oa_case": "Test Case 50"
     },
     "Test Case 51": {
-      "volume_mm3": 39050.7332,
-      "surface_area_mm2": 30158.0415,
+      "volume_mm3": 39809.5793,
+      "surface_area_mm2": 32054.057,
       "bbox": [
-        -109.333,
+        -110.0,
         -75.0,
         -2.5,
-        109.333,
+        110.0,
         75.0,
-        5.1382
+        5.4596
       ],
-      "parts": 1,
-      "facets": 4420,
+      "parts": 5,
+      "facets": 7140,
       "oa_source": "case",
       "oa_case": "Test Case 51"
     },
