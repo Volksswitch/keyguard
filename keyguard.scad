@@ -8446,7 +8446,8 @@ module edge_fins(wid,hei,crad,thickness,base_slide,split){
 				square((axis=="x") ? [2*(e+from),far] : [far,2*(e+from)],true);
 				off_limits();
 			}
-			if (slope>=0 && top>=pf_strip[1] && length-from>1.5)
+			// (raised_tab() ends its tread 50*ff short of the length)
+			if (slope>=0 && top>=pf_strip[1] && length-((tread) ? 50*ff : 0)-from>1.5)
 			translate([0,0,-thickness/2])
 			intersection(){
 				union(){
@@ -8523,6 +8524,12 @@ module print_fins(wid,hei,crad,thickness,cheat,split){
 		// a side at 40 degrees or more needs no support
 		if (!lip && mx>=pf_none) square([far,ly],true);
 		if (!lip && my>=pf_none) square([lx,far],true);
+		// ...but a flat lip beyond it does, if it is wide enough to matter
+		if (lip && max(mx,my)>=pf_none){
+			slope_outline((mx>=pf_none) ? hsew : 0,(my>=pf_none) ? vsew : 0);
+			if (mx>=pf_none && case_width/2-cow/2-hsew<1) square([far,coh+2*vsew],true);
+			if (my>=pf_none && case_height/2-coh/2-vsew<1) square([cow+2*hsew,far],true);
+		}
 		if (m_m=="Shelf") offset(r=pf_stand) build_addition(cow+2*shelf_depth,coh+2*shelf_depth,"r",scr);
 		if (m_m=="Slide-in Tabs" || m_m=="Raised Tabs") offset(r=pf_stand) projection() case_mounts(thickness);
 		if (m_m=="Posts") offset(r=pf_stand) projection() add_mounting_posts();
