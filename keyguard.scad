@@ -2290,7 +2290,7 @@ else { //Customizer settings
 // A thin frame the size and shape of the case opening, to print quickly and try in the case
 // before printing the keyguard: the opening with its rounded corners, plus the full-height
 // case additions (tabs, and notches cut from the edge). Shorter additions are left out,
-// because some of them, like slide-in tabs, go under the case.
+// because some of them, like slide-in tabs, go under the case. The inside is a plain rectangle.
 module case_opening_test(){
 	test_thickness = 1;
 	test_width = 15;
@@ -2299,7 +2299,7 @@ module case_opening_test(){
 	linear_extrude(height=test_thickness)
 	difference(){
 		case_opening_test_2d();
-		offset(r=-test_width) case_opening_test_2d();
+		square([cow-2*test_width,coh-2*test_width],center=true);
 	}
 }
 
