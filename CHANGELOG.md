@@ -2,6 +2,8 @@
 
 ## Unreleased (next release)
 
+## Version 112
+
 - **You can now print a case opening test before you print a keyguard.** Set "generate" to "case opening test" for a thin frame, 1 mm thick and 15 mm wide, the size and shape of your case opening, with its rounded corners and any tabs or notches you added to its edge. It prints quickly. Lay it in the case: if it drops in without bending and leaves no gap, your case measurements are right. It needs "have a case" set to "yes".
 
 ## Version 111
