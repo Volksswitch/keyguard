@@ -356,6 +356,14 @@ It only needs to be present when this feature is in use.
   poked out below the sloped edge. `keyguard_underside_trim()` cuts them with the same
   cuts (lifted/spread by `ff` so trimmed ends stay inside the plastic). Through-cuts are
   deliberately NOT applied — a ridge over an opening still reaches down through it.
+- **Split joints (Ken, 31 Dec 2026)** — `split_cut()` cuts both halves of the keyguard and of the
+  frame. "Fitted to grid" (`dt_fit()`) lists every opening crossing the split line and lays teeth
+  out in each strip of plastic between them: at least one whole tooth wherever one fits, the top
+  and bottom edges above all, and no slivers at an opening's edge. **An opening added to
+  `keyguard()` must be added to `dt_cuts()` too**, or teeth will be cut through. Openings are
+  measured halfway up, because sloped cells narrow the plastic. Trapezoids are meant to be glued.
+  Tightness moves only the sides of the second half's sockets, so a value a clinician has
+  written down goes on working.
 - **Supports (Ken, 20 Nov 2026)** — the `"support"` shape, a flat bar across an opening,
   built by `keyguard_supports()` from the keyguard AS CUT. Ken's decisions, not to be
   "simplified": (1) it is exactly as thick as the keyguard where it lies, never proud;
