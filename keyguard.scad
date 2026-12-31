@@ -3287,6 +3287,7 @@ module add_mounting_posts(){
 dt_wall = 0.8;       // the least plastic between a fitted tooth and an opening beside it
 dt_max_w = 8;        // the widest fitted tooth
 dt_min_strip = 3.4;  // the shortest strip of plastic that gets a tooth
+dt_min_gain = 10;    // how much more plastic a rail beside the middle one needs to be split on instead
 dt_blunt = 0.3;      // radius of the teeth's outer corners
 dt_chamfer = 0.4;    // chamfer along the bottom edges of the joint
 
@@ -3323,13 +3324,13 @@ function dt_bars() = (column_count==0 || row_count==0) ? [] : concat(
 	dt_bar(expose_lower_message_bar=="yes", -ahm/2+lcbhm+lmbhm, lmbh_adjust, bar_edge_slope_inc_acrylic),
 	dt_bar(expose_lower_command_bar=="yes", -ahm/2+lcbhm, lcbh_adjust));
 
-function dt_cells() = (column_count==0 || row_count==0) ? [] :
+function dt_cells(sloped=true) = (column_count==0 || row_count==0) ? [] :
 	let(pw = grid_width/column_count, ph = grid_height/row_count,
 	    w = (cell_shape=="rectangular") ? cw : cell_diameter,
 	    h = (cell_shape=="rectangular") ? ch : cell_diameter,
 	    gx0 = grid_x0+col_first_trim+vrw/2, gx1 = grid_x0+grid_width-col_last_trim-vrw/2,
 	    gy0 = grid_y0+row_first_trim+hrw/2, gy1 = grid_y0+grid_height-row_last_trim-hrw/2,
-	    sx = dt_slope(rs_inc_acrylic), st = dt_slope(cts), sb = dt_slope(cbs))
+	    sx = (sloped) ? dt_slope(rs_inc_acrylic) : 0, st = (sloped) ? dt_slope(cts) : 0, sb = (sloped) ? dt_slope(cbs) : 0)
 	[for (i=[0:row_count-1], j=[0:column_count-1])
 		let(n = j+1+i*column_count)
 		if (!search(n,c_t_c))
@@ -3373,7 +3374,7 @@ function dt_notches(v) = (is_undef(v) || len(v)==0 || !is_v2(v)) ? [] :
 		if (p[12] && p[7]==0 && is_num(p[2]) && is_num(p[3])) [cox0+p[5]-p[3],cox0+p[5]+p[3],coy0+p[6]-p[2],coy0+p[6]+p[2]]];
 function dt_moved(rects,dx,dy) = [for (r=rects) [r[0]+dx,r[1]+dx,r[2]+dy,r[3]+dy]];
 
-function dt_cuts(frame) =
+function dt_cuts(frame,sloped=true) =
 	let(ux = -unequal_left_side_offset, uy = -unequal_bottom_side_offset,
 	    screen_too = !frame || cut_cell_openings_and_bars_through_frame=="yes",
 	    k = (using_px) ? mpp : 1,
@@ -3393,7 +3394,7 @@ function dt_cuts(frame) =
 	               [-side-((side_latches) ? groove_size : 0),side+((side_latches) ? groove_size : 0),-groove,groove]])
 	concat(
 		(screen_too) ? dt_bars() : [],
-		(screen_too) ? dt_cells() : [],
+		(screen_too) ? dt_cells(sloped) : [],
 		(screen_too && type_of_tablet!="blank") ? concat(dt_openings(screen_openings,osx0,osy0,k,true),dt_openings(m_s_o,osx0,osy0,k,true)) : [],
 		(has_case && (frame || !has_frame)) ? dt_moved(concat(dt_openings(case_openings,cox0,coy0),dt_openings(m_c_o,cox0,coy0),
 		                                                      dt_notches(case_additions),dt_notches(m_c_a)),ux,uy) : [],
@@ -3409,22 +3410,43 @@ function dt_cuts(frame) =
 function dt_vt(r,at) = (is_landscape) ? [r[0]-at,r[1]-at,r[2],r[3]] : [at-r[3],at-r[2],r[0],r[1]];
 
 // Where the split is, in x (landscape) or y (portrait). At 0 a keyguard with a grid is split on
-// a rail: the middle one, or the one just right of or above the middle. Fitted dovetails take
-// the rail nearest the middle of the keyguard, and of two as near, the one fewer merged cells cross.
+// a rail: the middle one, or the one just right of or above the middle. The fitted types choose
+// the rail with split_choice().
 function split_at(frame) =
 	(frame || split_line_location!=0 || row_count==0 || column_count==0) ? split_line_location :
 	let(n = (is_landscape) ? column_count : row_count,
 	    g0 = (is_landscape) ? grid_x0 : grid_y0,
 	    p = ((is_landscape) ? grid_width : grid_height)/n)
-	(!dt_fitted || n<3) ? g0+ceil(n/2)*p :
-	let(part = dt_part(false),
+	(!dt_fitted || n<3) ? g0+ceil(n/2)*p : split_choice()[0];
+
+// The rail the fitted types split on (Ken, 31 Dec 2026): the one nearest the middle of the
+// keyguard, or the one on either side of it if that has at least dt_min_gain more solid plastic
+// along it. Of two as near the middle, the one with more plastic is the middle one.
+// [where, where the middle rail is, how much more plastic, -1 or 1 when moved left/down or right/up]
+function split_choice() =
+	let(n = (is_landscape) ? column_count : row_count,
+	    g0 = (is_landscape) ? grid_x0 : grid_y0,
+	    p = ((is_landscape) ? grid_width : grid_height)/n,
+	    part = dt_part(false),
 	    middle = (is_landscape) ? (part[0]+part[1])/2 : (part[2]+part[3])/2,
-	    cells = dt_cells(),
-	    score = [for (j=[1:n-1]) let(at=g0+j*p)
-			round(2*abs(at-middle))*1000 +
-			len([for (c=cells) let(q=dt_vt(c,at)) if (q[0]<0 && q[1]>0) 1]) - j/1000],
-	    best = [for (j=[1:n-1]) if (score[j-1]==min(score)) j][0])
-	g0+best*p;
+	    t0 = (is_landscape) ? part[2] : part[0],
+	    t1 = (is_landscape) ? part[3] : part[1],
+	    // (cells without their slopes, which can meet over a thin rail and hide the plastic in it)
+	    cuts = dt_cuts(false,false),
+	    solid = [for (j=[1:n-1]) dt_solid(dt_strips(t0,t1,dt_in_band([for (r=cuts) dt_vt(r,g0+j*p)],0,0)))],
+	    far = [for (j=[1:n-1]) round(2*abs(g0+j*p-middle))],
+	    near = [for (j=[1:n-1]) if (far[j-1]==min(far)) j],
+	    m = dt_most(near,solid),
+	    k = dt_most([for (j=[m-1,m+1]) if (j>=1 && j<=n-1) j],solid),
+	    gain = solid[k-1]-solid[m-1],
+	    best = (gain>=dt_min_gain-0.01) ? k : m)
+	[g0+best*p, g0+m*p, gain, best-m];
+
+function dt_solid(strips,i=0) = (i>=len(strips)) ? 0 : strips[i][1]-strips[i][0]+dt_solid(strips,i+1);
+// of the rails given, the one with the most plastic; of equals, the last
+function dt_most(rails,solid) =
+	let(most = max([for (j=rails) solid[j-1]]), as_good = [for (j=rails) if (solid[j-1]>most-0.05) j])
+	as_good[len(as_good)-1];
 
 // The strips left of t0 to t1 once the cuts, [from,to], are taken out.
 function dt_strips(t0,t1,cuts) =
@@ -3573,6 +3595,14 @@ module echo_dovetails(frame){
 		if (len(widths)==0) echo(str("!!!!!!! ISSUE !!!!!!! -- There is no room for ",tooth,"s along this split line, so it is a straight cut. Try a different split line location."));
 		else echo(str("The split has ", len(widths), " ", tooth, (len(widths)==1) ? ", " : "s, ", round(min(widths)*10)/10,
 		              (max(widths)-min(widths)<0.1) ? "" : str(" to ", round(max(widths)*10)/10), " mm wide.", (dt_trapezoids) ? " Trapezoids don't lock together, so glue the joint." : ""));
+		if (!frame && row_count>0 && column_count>0 && split_line_location==0 && ((is_landscape) ? column_count : row_count)>2){
+			choice = split_choice();
+			back = round(choice[1]*10)/10;
+			if (choice[3]!=0)
+				echo(str("The split is one rail ", (is_landscape) ? ((choice[3]>0) ? "right of" : "left of") : ((choice[3]>0) ? "above" : "below"),
+				         " the middle one, because that rail has ", round(choice[2]), " mm more solid plastic to join. This makes one half bigger. If it won't fit your printer, set split line location to ",
+				         (back==0) ? 0.1 : back, " to split on the middle rail."));
+		}
 		if (!frame && row_count>0 && column_count>0 && split_line_location==0 && fit[2]==0 && len(widths)>0)
 			echo(str("The ", name, " rails are ", round(rail*10)/10, where, ", too thin for ", tooth, "s, so between the cells the split is a straight cut. They need rails at least ",
 			         2*(dt_min_u+dt_wall), " mm wide, and are strongest at 4 mm or more.", (dt_trapezoids) ? "" : " Glue the joint."));
