@@ -3288,6 +3288,7 @@ dt_wall = 0.8;       // the least plastic between a fitted tooth and an opening 
 dt_max_w = 8;        // the widest fitted tooth
 dt_min_strip = 3.4;  // the shortest strip of plastic that gets a tooth
 dt_min_gain = 10;    // how much more plastic a rail beside the middle one needs to be split on instead
+dt_max_half = 170;   // the longest half that choosing such a rail may make, so it fits a 180 mm printer
 dt_blunt = 0.3;      // radius of the teeth's outer corners
 dt_chamfer = 0.4;    // chamfer along the bottom edges of the joint
 
@@ -3421,7 +3422,7 @@ function split_at(frame) =
 
 // The rail the fitted types split on (Ken, 31 Dec 2026): the one nearest the middle of the
 // keyguard, or the one on either side of it if that has at least dt_min_gain more solid plastic
-// along it. Of two as near the middle, the one with more plastic is the middle one.
+// along it and neither half would be longer than dt_max_half, tabs included. Of two as near the middle, the one with more plastic is the middle one.
 // [where, where the middle rail is, how much more plastic, -1 or 1 when moved left/down or right/up]
 function split_choice() =
 	let(n = (is_landscape) ? column_count : row_count,
@@ -3437,7 +3438,11 @@ function split_choice() =
 	    far = [for (j=[1:n-1]) round(2*abs(g0+j*p-middle))],
 	    near = [for (j=[1:n-1]) if (far[j-1]==min(far)) j],
 	    m = dt_most(near,solid),
-	    k = dt_most([for (j=[m-1,m+1]) if (j>=1 && j<=n-1) j],solid),
+	    // (a half already too long at the middle rail may stay as long as it is)
+	    add = (has_frame) ? 0 : split_add,
+	    half = [for (j=[1:n-1]) abs(g0+j*p-middle)+((is_landscape) ? part[1]-part[0] : part[3]-part[2])/2+add],
+	    beside = [for (j=[m-1,m+1]) if (j>=1 && j<=n-1 && half[j-1]<=max(dt_max_half,half[m-1])+0.01) j],
+	    k = (len(beside)==0) ? m : dt_most(beside,solid),
 	    gain = solid[k-1]-solid[m-1],
 	    best = (gain>=dt_min_gain-0.01) ? k : m)
 	[g0+best*p, g0+m*p, gain, best-m];

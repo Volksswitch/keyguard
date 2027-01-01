@@ -363,7 +363,8 @@ It only needs to be present when this feature is in use.
   `keyguard()` must be added to `dt_cuts()` too**, or teeth will be cut through. Openings are
   measured halfway up, because sloped cells narrow the plastic. Trapezoids are meant to be glued.
   With the split line location at 0 they split on the middle rail, or the one on either side of it
-  if that has 10 mm more solid plastic (`split_choice()`, `dt_min_gain`; Ken's rule). Supports
+  if that has 10 mm more solid plastic (`split_choice()`, `dt_min_gain`) and neither half would
+  be longer than 170 mm, tabs included (`dt_max_half`); both are Ken's rules. Supports
   don't count as plastic or as openings. Flat and regular dovetail splits stay on the middle rail.
   Tightness moves only the sides of the second half's sockets, so a value a clinician has
   written down goes on working.
