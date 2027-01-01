@@ -364,8 +364,8 @@ cut_cell_openings_and_bars_through_frame = "yes"; //[yes,no]
 /*[Split Keyguard Info]*/
 split_line_location = 0; // [-300:.1:300]
 show_split_line = "no"; //[yes,no]
-//"fitted to grid" chooses the width and location of the dovetails, or trapezoids, for you
-split_line_type = "flat"; //[flat,dovetails,dovetails fitted to grid,trapezoids fitted to grid]
+//the "automatic" types choose the width and location of the dovetails, or trapezoids, for you
+split_line_type = "flat"; //[flat,dovetails,automatic dovetails,automatic trapezoids]
 //used when split line type is "dovetails"
 dovetail_width = 4.0; //[3:.1:8]
 //used when split line type is "dovetails"
@@ -3273,13 +3273,13 @@ module add_mounting_posts(){
 // the split, from the first half (left in landscape, top in portrait) into the second, with 0
 // on the split line, and t runs along it (y in landscape, x in portrait).
 //
-// "dovetails fitted to grid" (Ken, 31 Dec 2026) works out where the bars, cells and other
+// "automatic dovetails" (Ken, 31 Dec 2026) works out where the bars, cells and other
 // openings cross the split line, which leaves strips of plastic between them, and gives each
 // strip its own whole teeth: at least one wherever one fits, and none cut through by an
 // opening, so no slivers. Between the rows of the grid the teeth are spaced evenly, with one
 // on every horizontal rail, where there is most plastic behind it.
 //
-// "trapezoids fitted to grid" (Ken, 31 Dec 2026) lays its teeth out the same way, but they
+// "automatic trapezoids" (Ken, 31 Dec 2026) lays its teeth out the same way, but they
 // narrow towards their tips, so the halves push straight together. They don't lock, and need
 // glue. They have no narrow neck, so they can be shallower and go on thinner rails.
 // =============================================================================
@@ -3292,8 +3292,8 @@ dt_max_half = 170;   // the longest half that choosing such a rail may make, so 
 dt_blunt = 0.3;      // radius of the teeth's outer corners
 dt_chamfer = 0.4;    // chamfer along the bottom edges of the joint
 
-dt_trapezoids = split_line_type=="trapezoids fitted to grid";
-dt_fitted = split_line_type=="dovetails fitted to grid" || dt_trapezoids;
+dt_trapezoids = split_line_type=="automatic trapezoids";
+dt_fitted = split_line_type=="automatic dovetails" || dt_trapezoids;
 dt_min_u = (dt_trapezoids) ? 0.35 : 0.5;    // the least a tooth widens or narrows on each side; it is twice as deep as this
 splitting_frame = generate=="keyguard frame" || generate=="first half of keyguard frame" || generate=="second half of keyguard frame";
 
@@ -3411,7 +3411,7 @@ function dt_cuts(frame,sloped=true) =
 function dt_vt(r,at) = (is_landscape) ? [r[0]-at,r[1]-at,r[2],r[3]] : [at-r[3],at-r[2],r[0],r[1]];
 
 // Where the split is, in x (landscape) or y (portrait). At 0 a keyguard with a grid is split on
-// a rail: the middle one, or the one just right of or above the middle. The fitted types choose
+// a rail: the middle one, or the one just right of or above the middle. The automatic types choose
 // the rail with split_choice().
 function split_at(frame) =
 	(frame || split_line_location!=0 || row_count==0 || column_count==0) ? split_line_location :
@@ -3420,7 +3420,7 @@ function split_at(frame) =
 	    p = ((is_landscape) ? grid_width : grid_height)/n)
 	(!dt_fitted || n<3) ? g0+ceil(n/2)*p : split_choice()[0];
 
-// The rail the fitted types split on (Ken, 31 Dec 2026): the one nearest the middle of the
+// The rail the automatic types split on (Ken, 31 Dec 2026): the one nearest the middle of the
 // keyguard, or the one on either side of it if that has at least dt_min_gain more solid plastic
 // along it and neither half would be longer than dt_max_half, tabs included. Of two as near the middle, the one with more plastic is the middle one.
 // [where, where the middle rail is, how much more plastic, -1 or 1 when moved left/down or right/up]
@@ -3473,7 +3473,7 @@ function dt_fill(s,u) =
 
 function dt_in_band(rects,v0,v1) = [for (r=rects) if (r[1]>v0+0.01 && r[0]<v1-0.01) [r[2],r[3]]];
 
-// The fitted dovetails: [base, teeth, u beside the cells, strips without a tooth]. The halves meet
+// The automatic dovetails: [base, teeth, u beside the cells, strips without a tooth]. The halves meet
 // in a straight line at v = base, and the first half's teeth reach 2*u past it.
 function dt_fit(frame,at) =
 	let(part = dt_vt(dt_part(frame),at),
@@ -3616,7 +3616,7 @@ module echo_dovetails(frame){
 	else if (split_line_type!="flat" && !frame && row_count>0 && column_count>0 && split_line_location==0 && rail<4){
 		echo();
 		echo(str("The ", name, " rails are ", round(rail*10)/10, where, ". Dovetails work best on rails at least 4 mm wide.",
-		         (rail<2) ? " Dovetails are 2 mm deep, so pieces of these rails will come loose. Choose trapezoids fitted to grid or dovetails fitted to grid." : ""));
+		         (rail<2) ? " Dovetails are 2 mm deep, so pieces of these rails will come loose. Choose automatic trapezoids or automatic dovetails." : ""));
 		echo();
 	}
 }

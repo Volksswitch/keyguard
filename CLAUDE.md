@@ -357,7 +357,7 @@ It only needs to be present when this feature is in use.
   cuts (lifted/spread by `ff` so trimmed ends stay inside the plastic). Through-cuts are
   deliberately NOT applied — a ridge over an opening still reaches down through it.
 - **Split joints (Ken, 31 Dec 2026)** — `split_cut()` cuts both halves of the keyguard and of the
-  frame. "Fitted to grid" (`dt_fit()`) lists every opening crossing the split line and lays teeth
+  frame. The "automatic" types (`dt_fit()`) list every opening crossing the split line and lay teeth
   out in each strip of plastic between them: at least one whole tooth wherever one fits, the top
   and bottom edges above all, and no slivers at an opening's edge. **An opening added to
   `keyguard()` must be added to `dt_cuts()` too**, or teeth will be cut through. Openings are
